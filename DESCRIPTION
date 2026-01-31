@@ -3,7 +3,7 @@ Title: High Performance Generalized Linear Model for Large Datasets
 Version: 0.0.0.9000
 Authors@R: 
     person("Liana", "Hill", , "lhill44@jh.edu", role = c("aut", "cre"))
-Description: TBD
+Description: The usage of the package is to be determined
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
