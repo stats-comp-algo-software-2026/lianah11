@@ -1,9 +1,9 @@
 Package: hiperglm
-Title: What the Package Does (One Line, Title Case)
+Title: High Performance Generalized Linear Model for Large Datasets
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Liana", "Hill", , "lhill44@jh.edu", role = c("aut", "cre"))
+Description: TBD
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
