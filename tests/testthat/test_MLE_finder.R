@@ -4,5 +4,5 @@ test_that("MLE estimates match between pseudo-inverse and BFGS for linear model"
   pseudo_inv <- hiper_glm(design = dat$design, outcome = dat$outcome, optimizer = "pseudo-inverse")
   stats_optim <- hiper_glm(design = dat$design, outcome = dat$outcome, optimizer = "BFGS")
 
-  expect_true(are_all_close(pseudo_inv, stats_optim))
+  expect_true(are_all_close(coef(pseudo_inv), coef(stats_optim)))
 })
