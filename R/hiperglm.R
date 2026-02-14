@@ -11,12 +11,14 @@ hiper_glm <- function(design, outcome, model = "linear", optimizer) {
     stop("Sorry, model is not supported.")
   }
 
-  optimizers = c("pseudo-inverse", "BFGS")
+  optimizers <- c("pseudo-inverse", "BFGS")
   if (!(optimizer %in% optimizers)){
     stop("Sorry, that optimizer is not supported.")
   }
 
-  mle <- find_mle(X = design, y = outcome, optimizer)
+  if (model == "linear"){
+    mle <- find_mle(design, outcome, optimizer)
+  }
 
   hglm_out <- list(coefficients = mle)
   class(hglm_out) <- "hglm"
