@@ -1,23 +1,26 @@
+# need to redesign this function - want to return MLE after both if/else sttements have run
 # function to find MLE for specific approaches
-find_mle <- function(X, y, optimizer){
+find_mle <- function(design, outcome, optimizer){
   if (optimizer == "pseudo-inverse"){
-    mle <- solve(crossprod(X), crossprod(X,y))
+    mle <- solve(crossprod(design), crossprod(design, outcome))
   } else if (optimizer == "BFGS"){
-    beta_init <- rep(0, ncol(X))
+    beta_init <- rep(0, ncol(design))
 
-    logLike <- logLikelihood(beta = beta_init, X, y)
-    grad <- gradient_val(beta = beta_init, X, y)
+    logLike <- logLikelihood(beta = beta_init, design, outcome)
+    grad <- gradient_val(beta = beta_init, design, outcome)
 
     result <- optim(
       par = beta_init,
-      fn = function(beta) logLikelihood(beta, X, y, noise_var = 1),
-      gr = function(beta) gradient_val(beta, X, y, noise_var = 1),
+      fn = function(beta) log_likelihood_linear(beta, design, outcome, noise_var = 1),
+      gr = function(beta) gradient_val(beta, design, outcome, noise_var = 1),
       method = "BFGS",
       control = list(fnscale = -1))
-
+  }
+  # check if mle from BFGS has converged
+  if (result$convergence != 0) {
+    warning("BFGS has not converged")
   }
 
-  # check if mle from BFGS has converged?
   mle <- result$par
   return(mle)
 }

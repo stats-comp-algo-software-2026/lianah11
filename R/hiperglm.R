@@ -2,8 +2,8 @@
 #'
 #' @param design Design matrix (X).
 #' @param outcome Outcome variable (Y).
-#' @param optimizer Type of optimization method
-#' @return List containing the output of the generalized linear model
+#' @param optimizer Type of optimization method - type: "pseudo-inverse" or "BFGS"
+#' @return hglm object containing the output of the generalized linear model
 #' @export
 hiper_glm <- function(design, outcome, model = "linear", optimizer) {
   supported_models <- c("linear", "logit")
