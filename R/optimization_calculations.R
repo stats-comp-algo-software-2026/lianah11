@@ -23,7 +23,7 @@ gradient_val <- function(beta, design, outcome, noise_var = 1) {
 
 
 log_likelihood_linear <- function(beta, design, outcome, noise_var = 1) {
-  n <- length(y)
+  n <- length(outcome)
   residuals <- outcome - design %*% beta
   RSS <- t(residuals) %*% (residuals)
   loglik <- -n/2 * log(2*pi) - n/2 * log(noise_var) - RSS / (2*noise_var)

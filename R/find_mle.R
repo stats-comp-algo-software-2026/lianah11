@@ -6,7 +6,7 @@ find_mle <- function(design, outcome, optimizer){
   } else if (optimizer == "BFGS"){
     beta_init <- rep(0, ncol(design))
 
-    logLike <- logLikelihood(beta = beta_init, design, outcome)
+    logLike <- log_likelihood_linear(beta = beta_init, design, outcome)
     grad <- gradient_val(beta = beta_init, design, outcome)
 
     result <- optim(
@@ -15,12 +15,11 @@ find_mle <- function(design, outcome, optimizer){
       gr = function(beta) gradient_val(beta, design, outcome, noise_var = 1),
       method = "BFGS",
       control = list(fnscale = -1))
-  }
-  # check if mle from BFGS has converged
-  if (result$convergence != 0) {
-    warning("BFGS has not converged")
-  }
 
-  mle <- result$par
+    if (result$convergence != 0) {
+      warning("BFGS has not converged")
+    }
+    mle <- result$par
+  }
   return(mle)
 }
