@@ -1,4 +1,4 @@
-test_that("gradient function matches numerical gradient", {
+test_that("gradient function matches numerical gradient for linear regression", {
   data_gen <- simulate_data(n_obs = 40L, n_pred = 4L, seed = 123)
 
   beta_test <- rnorm(4)

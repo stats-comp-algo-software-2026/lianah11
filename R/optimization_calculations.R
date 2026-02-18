@@ -52,16 +52,6 @@ gradient_logistic <- function(beta, design, outcome){
   t(design)%*%(outcome - pi_var)
 }
 
-# trying to calculate approximate hessian function using finite differences
-# approx_hessian <- function(func, x, step_size = 1e-6){
-#   v <- rnorm(length(x))
-#
-#   logLike <- log_likelihood_logistic(beta, design, outcome)
-#   numerical_gradient(func = )
-#
-# }
-
-
 
 log_likelihood_logistic <- function(beta, design, outcome){
   bx <- as.vector(design %*% beta)
