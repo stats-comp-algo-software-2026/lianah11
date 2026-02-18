@@ -1,4 +1,3 @@
-# need to redesign this function - want to return MLE after both if/else sttements have run
 # function to find MLE for specific approaches
 find_mle <- function(design, outcome, optimizer){
   if (optimizer == "pseudo-inverse"){
