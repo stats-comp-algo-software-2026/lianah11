@@ -7,7 +7,7 @@ test_that("gradient function matches numerical gradient for linear regression", 
     log_likelihood_linear(beta, design = data_gen$design, outcome = data_gen$outcome, noise_var = 1)
   }
 
-  grad_analytic <- gradient_val(beta = beta_test, design = data_gen$design, outcome = data_gen$outcome, noise_var = 1)
+  grad_analytic <- gradient_linear(beta = beta_test, design = data_gen$design, outcome = data_gen$outcome, noise_var = 1)
   grad_numeric <- numerical_gradient(func = loglik_func, x = beta_test)
 
   expect_true(are_all_close(grad_analytic, grad_numeric,

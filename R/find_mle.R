@@ -11,7 +11,7 @@ find_mle <- function(design, outcome, model, optimizer){
       lin_result <- optim(
         par = beta,
         fn = function(beta) log_likelihood_linear(beta, design, outcome, noise_var = 1),
-        gr = function(beta) gradient_val(beta, design, outcome, noise_var = 1),
+        gr = function(beta) gradient_linear(beta, design, outcome, noise_var = 1),
         method = "BFGS",
         control = list(fnscale = -1))
 
