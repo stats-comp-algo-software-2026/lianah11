@@ -29,3 +29,11 @@ log_likelihood_linear <- function(beta, design, outcome, noise_var = 1) {
   loglik <- -n/2 * log(2*pi) - n/2 * log(noise_var) - RSS / (2*noise_var)
   return(loglik)
 }
+
+
+log_likelihood_logit <- function(beta, design, outcome){
+  bx <- design%*%beta
+  pi_var <- exp(bx) / (1 + exp(bx))
+
+  sum(y*log(pi_var) + (1-y)*log(1 - pi_var))
+}

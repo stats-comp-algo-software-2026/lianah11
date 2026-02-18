@@ -4,15 +4,17 @@
 \alias{hiper_glm}
 \title{Output of GLM}
 \usage{
-hiper_glm(design, outcome)
+hiper_glm(design, outcome, model, optimizer)
 }
 \arguments{
 \item{design}{Design matrix (X).}
 
 \item{outcome}{Outcome variable (Y).}
+
+\item{optimizer}{Type of optimization method - type: "pseudo-inverse" or "BFGS"}
 }
 \value{
-List containing the output of the generalized linear model
+hglm object containing the output of the generalized linear model
 }
 \description{
 Output of GLM

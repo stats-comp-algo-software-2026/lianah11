@@ -5,7 +5,7 @@
 #' @param optimizer Type of optimization method - type: "pseudo-inverse" or "BFGS"
 #' @return hglm object containing the output of the generalized linear model
 #' @export
-hiper_glm <- function(design, outcome, model = "linear", optimizer) {
+hiper_glm <- function(design, outcome, model, optimizer) {
   supported_models <- c("linear", "logit")
   if (!(model %in% supported_models)){
     stop("Sorry, model is not supported.")
