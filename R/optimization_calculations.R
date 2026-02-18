@@ -36,7 +36,7 @@ expit <- function(bx){
 }
 
 analytic_hessian <- function(beta, design, outcome) {
-  bx <- design%*%beta
+  bx <- as.vector(design %*% beta)
   pi_var <- expit(bx)
 
   W <- diag(pi_var*(1-pi_var))
@@ -47,7 +47,7 @@ analytic_hessian <- function(beta, design, outcome) {
 
 
 gradient_logistic <- function(beta, design, outcome){
-  bx <- design %*% beta
+  bx <- as.vector(design %*% beta)
   pi_var <- expit(bx)
   t(design)%*%(outcome - pi_var)
 }
@@ -64,7 +64,7 @@ gradient_logistic <- function(beta, design, outcome){
 
 
 log_likelihood_logistic <- function(beta, design, outcome){
-  bx <- design%*%beta
+  bx <- as.vector(design %*% beta)
   pi_var <- expit(bx)
   sum(outcome*log(pi_var) + (1-outcome)*log(1 - pi_var))
 }

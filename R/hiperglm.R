@@ -17,9 +17,9 @@ hiper_glm <- function(design, outcome, model = "linear", optimizer = "pseudo-inv
   }
 
   if (model == "linear"){
-    mle <- find_mle(design, outcome, optimizer)
+    mle <- find_mle(design, outcome, model, optimizer)
   } else if (model == "logit"){
-    mle <- find_mle(design, outcome, optimizer)
+    mle <- find_mle(design, outcome, model, optimizer)
   }
 
   hglm_out <- list(coefficients = mle)

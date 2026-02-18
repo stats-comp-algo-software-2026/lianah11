@@ -1,6 +1,6 @@
 # function to find MLE for specific approaches
 
-find_mle <- function(design, outcome, optimizer){
+find_mle <- function(design, outcome, model, optimizer){
   beta <- rep(0, ncol(design))
 
   if (model == "linear"){
@@ -8,19 +8,17 @@ find_mle <- function(design, outcome, optimizer){
       mle <- solve(crossprod(design), crossprod(design, outcome))
     } else if (optimizer == "BFGS"){
 
-      # logLike <- log_likelihood_linear(beta = beta_init, design, outcome)
-      # grad <- gradient_val(beta = beta_init, design, outcome)
-
-      result <- optim(
+      lin_result <- optim(
         par = beta,
         fn = function(beta) log_likelihood_linear(beta, design, outcome, noise_var = 1),
         gr = function(beta) gradient_val(beta, design, outcome, noise_var = 1),
         method = "BFGS",
         control = list(fnscale = -1))
 
-      if (result$convergence != 0) {
+      if (lin_result$convergence != 0) {
         warning("BFGS has not converged")
       }
+      mle <- lin_result$par
     }
 
 
@@ -29,21 +27,22 @@ find_mle <- function(design, outcome, optimizer){
       mle <- newton_raphson(beta, design, outcome)
 
     } else if (optimizer == "BFGS"){
-      result <- optim(
+      log_result <- optim(
         par = beta,
-        fn = log_likelihood_logit,
-        gr = gradient_logit,
+        fn = log_likelihood_logistic,
+        gr = gradient_logistic,
         design = design,
         outcome = outcome,
         method = "BFGS",
         control = list(fnscale = -1))
 
-      if (result$convergence != 0){
+      if (log_result$convergence != 0){
         warning("BFGS has not converged")
       }
+      mle <- log_result$par
     }
+
   }
-  mle <- result$par
 
   return(mle)
 }
