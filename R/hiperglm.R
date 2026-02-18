@@ -18,6 +18,8 @@ hiper_glm <- function(design, outcome, model, optimizer) {
 
   if (model == "linear"){
     mle <- find_mle(design, outcome, optimizer)
+  } else if (model == "logit"){
+    mle <- find_mle(design, outcome, optimizer)
   }
 
   hglm_out <- list(coefficients = mle)

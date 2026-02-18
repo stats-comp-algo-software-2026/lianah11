@@ -15,7 +15,7 @@ numerical_gradient <- function(func, x, step_size = 1e-6){
 }
 
 
-gradient_val <- function(beta, design, outcome, noise_var = 1) {
+gradient_linear <- function(beta, design, outcome, noise_var = 1) {
   residuals <- outcome - design %*% beta
   gradient <- as.vector(t(design) %*% residuals / noise_var)
   return(gradient)
@@ -30,10 +30,28 @@ log_likelihood_linear <- function(beta, design, outcome, noise_var = 1) {
   return(loglik)
 }
 
+expit <- function(bx){
+  p <- exp(bx) / (1 + exp(bx))
+  return(p)
+}
 
-log_likelihood_logit <- function(beta, design, outcome){
+analytic_hessian <- function(beta, design, outcome) {
   bx <- design%*%beta
-  pi_var <- exp(bx) / (1 + exp(bx))
+  pi_var <- expit(bx)
 
-  sum(y*log(pi_var) + (1-y)*log(1 - pi_var))
+  W <- diag(pi_var*(1-pi_var))
+  t(design) %*% W %*% design
+}
+
+
+gradient_logistic <- function(beta, design, outcome){
+  bx <- design %*% beta
+  pi_var <- expit(bx)
+  t(design)%*%(outcome - pi_var)
+}
+
+log_likelihood_logistic <- function(beta, design, outcome){
+  bx <- design%*%beta
+  pi_var <- expit(bx)
+  sum(outcome*log(pi_var) + (1-outcome)*log(1 - pi_var))
 }
