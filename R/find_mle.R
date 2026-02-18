@@ -1,7 +1,7 @@
 # function to find MLE for specific approaches
 
 find_mle <- function(design, outcome, optimizer){
-  beta_init <- rep(0, ncol(design))
+  beta <- rep(0, ncol(design))
 
   if (model == "linear"){
     if (optimizer == "pseudo-inverse"){
@@ -12,7 +12,7 @@ find_mle <- function(design, outcome, optimizer){
       # grad <- gradient_val(beta = beta_init, design, outcome)
 
       result <- optim(
-        par = beta_init,
+        par = beta,
         fn = function(beta) log_likelihood_linear(beta, design, outcome, noise_var = 1),
         gr = function(beta) gradient_val(beta, design, outcome, noise_var = 1),
         method = "BFGS",
@@ -25,9 +25,12 @@ find_mle <- function(design, outcome, optimizer){
 
 
   } else if (model == "logit"){
-    if (optimizer == "BFGS"){
+    if (optimizer == "Newton"){
+      mle <- newton_raphson(beta, design, outcome)
+
+    } else if (optimizer == "BFGS"){
       result <- optim(
-        par = beta_init,
+        par = beta,
         fn = log_likelihood_logit,
         gr = gradient_logit,
         design = design,
@@ -40,7 +43,7 @@ find_mle <- function(design, outcome, optimizer){
       }
     }
   }
-
   mle <- result$par
+
   return(mle)
 }
